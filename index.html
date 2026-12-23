@@ -178,48 +178,47 @@
 
     <section class="career-slide slide" id="nursingSlide" aria-labelledby="nursingTitle" tabindex="-1">
       <h2 id="nursingTitle">Enfermería</h2>
-      <div class="student-grid" data-career="Enfermería" role="list" aria-label="Estudiantes de Enfermería"></div>
+      <div class="career-content-placeholder" data-career="Enfermería"></div>
     </section>
 
     <section class="career-slide slide" id="healthStatsSlide" aria-labelledby="healthStatsTitle" tabindex="-1">
-      <p class="section-kicker"></p>
       <h2 id="healthStatsTitle">Estadística de Salud</h2>
-      <div class="student-grid" data-career="Estadística de Salud" role="list" aria-label="Estudiantes de Estadística de Salud"></div>
+      <div class="career-content-placeholder" data-career="Estadística de Salud"></div>
     </section>
 
     <section class="career-slide slide" id="nutritionSlide" aria-labelledby="nutritionTitle" tabindex="-1">
       <h2 id="nutritionTitle">Nutrición</h2>
-      <div class="student-grid" data-career="Nutrición" role="list" aria-label="Estudiantes de Nutrición"></div>
+      <div class="career-content-placeholder" data-career="Nutrición"></div>
     </section>
 
     <section class="career-slide slide" id="dentalLabSlide" aria-labelledby="dentalLabTitle" tabindex="-1">
       <h2 id="dentalLabTitle">Laboratorio Dental</h2>
-      <div class="student-grid" data-career="Laboratorio Dental" role="list" aria-label="Estudiantes de Laboratorio Dental"></div>
+      <div class="career-content-placeholder" data-career="Laboratorio Dental"></div>
     </section>
 
     <section class="career-slide slide" id="xraySlide" aria-labelledby="xrayTitle" tabindex="-1">
       <h2 id="xrayTitle">Rayos X</h2>
-      <div class="student-grid" data-career="Rayos X" role="list" aria-label="Estudiantes de Rayos X"></div>
+      <div class="career-content-placeholder" data-career="Rayos X"></div>
     </section>
 
     <section class="career-slide slide" id="clinicalLabSlide" aria-labelledby="clinicalLabTitle" tabindex="-1">
       <h2 id="clinicalLabTitle">Laboratorio Clínico</h2>
-      <div class="student-grid" data-career="Laboratorio Clínico" role="list" aria-label="Estudiantes de Laboratorio Clínico"></div>
+      <div class="career-content-placeholder" data-career="Laboratorio Clínico"></div>
     </section>
 
     <section class="career-slide slide" id="opticalSlide" aria-labelledby="opticalTitle" tabindex="-1">
       <h2 id="opticalTitle">Óptica Oftálmica</h2>
-      <div class="student-grid" data-career="Óptica Oftálmica" role="list" aria-label="Estudiantes de Óptica Oftálmica"></div>
+      <div class="career-content-placeholder" data-career="Óptica Oftálmica"></div>
     </section>
 
     <section class="career-slide slide" id="optometrySlide" aria-labelledby="optometryTitle" tabindex="-1">
       <h2 id="optometryTitle">Optometría</h2>
-      <div class="student-grid" data-career="Optometría" role="list" aria-label="Estudiantes de Optometría"></div>
+      <div class="career-content-placeholder" data-career="Optometría"></div>
     </section>
 
     <section class="career-slide slide" id="biomedicalSlide" aria-labelledby="biomedicalTitle" tabindex="-1">
       <h2 id="biomedicalTitle">Biomédica</h2>
-      <div class="student-grid" data-career="Biomédica" role="list" aria-label="Estudiantes de Biomédica"></div>
+      <div class="career-content-placeholder" data-career="Biomédica"></div>
     </section>
 
     <footer class="closing slide" tabindex="-1">
@@ -566,13 +565,6 @@
         });
       });
 
-      var parallelCounts = Object.keys(graduateNames).reduce(function (counts, career) {
-        counts[career] = Object.keys(graduateNames[career]).map(function (parallel) {
-          return { name: parallel, count: graduateNames[career][parallel].length };
-        });
-        return counts;
-      }, {});
-
       if (closingIndex < 0) throw new Error("No se encontró la pantalla final.");
       if (!finishCareersButton) throw new Error("No se encontró el botón para finalizar las carreras.");
       if (!backgroundMusic) throw new Error("No se encontró el reproductor de música.");
@@ -647,156 +639,69 @@
         return placeholder;
       }
 
-      function prepareParallelGroups() {
-        document.querySelectorAll(".career-slide").forEach(function (slide) {
-          var grid = slide.querySelector(".student-grid");
-          var career = grid && grid.dataset.career;
-          if (!career) throw new Error("No se encontró la lista de estudiantes para una carrera.");
+      function prepareCareerLayouts() {
+        document.querySelectorAll(".career-content-placeholder").forEach(function (placeholder) {
+          var career = placeholder.dataset.career;
+          if (!career) throw new Error("Falta el nombre de una carrera para su lista.");
 
-          var parallels = parallelCounts[career];
-          if (!parallels) return;
-
-          if (parallels.length === 1) {
-            var onlyParallel = parallels[0];
-            grid.dataset.count = String(onlyParallel.count);
-            grid.dataset.parallel = onlyParallel.name;
-            grid.setAttribute("aria-label", "Estudiantes de " + career + ", paralelo " + onlyParallel.name);
-            slide.dataset.singleParallel = onlyParallel.name;
-
-            var kicker = document.createElement("p");
-            kicker.className = "section-kicker";
-            kicker.textContent = "Paralelo " + onlyParallel.name;
-            slide.insertBefore(kicker, grid);
-            return;
-          }
-
-          slide.dataset.parallelPicker = "true";
-          var list = document.createElement("div");
-          list.className = "career-list parallel-list";
-          list.setAttribute("aria-label", "Paralelos de " + career);
-
-          parallels.forEach(function (parallel) {
-            var parallelSlide = document.createElement("section");
-            parallelSlide.className = "career-slide slide parallel-student-slide";
-            parallelSlide.id = slide.id + "-parallel-" + parallel.name.toLowerCase();
-            parallelSlide.setAttribute("aria-labelledby", parallelSlide.id + "-title");
-            parallelSlide.tabIndex = -1;
-
-            var title = document.createElement("h2");
-            title.id = parallelSlide.id + "-title";
-            title.textContent = career;
-
-            var kicker = document.createElement("p");
-            kicker.className = "section-kicker";
-            kicker.textContent = "Paralelo " + parallel.name;
-
-            var parallelGrid = document.createElement("div");
-            parallelGrid.className = "student-grid";
-            parallelGrid.dataset.career = career;
-            parallelGrid.dataset.parallel = parallel.name;
-            parallelGrid.dataset.count = String(parallel.count);
-            parallelGrid.setAttribute("role", "list");
-            parallelGrid.setAttribute("aria-label", "Estudiantes de " + career + ", paralelo " + parallel.name);
-
-            parallelSlide.append(title, kicker, parallelGrid);
-            closingSlide.parentNode.insertBefore(parallelSlide, closingSlide);
-
-            var button = document.createElement("button");
-            button.className = "career-button parallel-button";
-            button.type = "button";
-            button.dataset.parallel = parallel.name;
-            button.dataset.slideTarget = parallelSlide.id;
-
-            var buttonTitle = document.createElement("span");
-            buttonTitle.textContent = "Paralelo " + parallel.name;
-            var buttonDetails = document.createElement("small");
-            buttonDetails.append(document.createTextNode(parallel.count + " egresados "));
-            var arrow = document.createElement("span");
-            arrow.setAttribute("aria-hidden", "true");
-            arrow.textContent = "→";
-            buttonDetails.appendChild(arrow);
-            button.append(buttonTitle, buttonDetails);
-            list.appendChild(button);
+          var parallelGroups = graduateNames[career];
+          var names = parallelGroups
+            ? Object.keys(parallelGroups).reduce(function (allNames, parallel) {
+              return allNames.concat(parallelGroups[parallel]);
+            }, [])
+            : [];
+          names.sort(function (first, second) {
+            var firstSurname = first.split(",")[0].trim().split(/\s+/)[0];
+            var secondSurname = second.split(",")[0].trim().split(/\s+/)[0];
+            return firstSurname.localeCompare(secondSurname, "es", { sensitivity: "base" });
           });
 
-          grid.replaceWith(list);
-        });
-      }
+          var layout = document.createElement("div");
+          layout.className = "career-layout";
 
-      function populateStudentCards() {
-        document.querySelectorAll(".student-grid").forEach(function (grid) {
-          var career = grid.dataset.career;
-          if (!career) throw new Error("Falta el nombre de una carrera para sus estudiantes.");
-          var studentCount = Number(grid.dataset.count || 10);
-          var parallel = grid.dataset.parallel;
+          var roster = document.createElement("section");
+          roster.className = "career-roster-panel";
+          roster.setAttribute("aria-label", "Lista de egresados de " + career);
 
-          for (var index = 1; index <= studentCount; index++) {
-            var studentNumber = String(index).padStart(2, "0");
-            var graduateName = parallel && graduateNames[career]
-              ? graduateNames[career][parallel][index - 1]
-              : null;
-            if (parallel && graduateNames[career] && !graduateName) {
-              throw new Error("Falta el nombre del estudiante " + studentNumber + " de " + career + ", paralelo " + parallel + ".");
-            }
+          var rosterTitle = document.createElement("h3");
+          rosterTitle.className = "career-roster-title";
+          rosterTitle.textContent = names.length ? "Egresados (" + names.length + ")" : "Egresados";
+          roster.appendChild(rosterTitle);
 
-            var card = document.createElement("article");
-            card.className = "student-card";
-            card.setAttribute("role", "listitem");
-
-            var photo = document.createElement("div");
-            photo.className = "student-photo";
-            photo.setAttribute("role", "img");
-            photo.setAttribute("aria-label", "Foto del estudiante " + studentNumber + " de " + career +
-              (parallel ? ", paralelo " + parallel : ""));
-            photo.appendChild(createPhotoPlaceholder("Foto por agregar"));
-
-            var caption = document.createElement("div");
-            caption.className = "student-caption";
-            var number = document.createElement("span");
-            number.textContent = "Estudiante " + studentNumber;
-            var name = document.createElement("strong");
-            if (graduateName) {
-              name.textContent = graduateName.toLocaleUpperCase("es");
-              caption.appendChild(name);
-            } else {
-              name.textContent = "Nombre pendiente";
-              caption.append(number, name);
-            }
-
-            card.append(photo, caption);
-            grid.appendChild(card);
+          if (names.length) {
+            var list = document.createElement("ol");
+            list.className = "graduate-list";
+            list.setAttribute("aria-label", "Egresados de " + career);
+            names.forEach(function (name) {
+              var item = document.createElement("li");
+              item.textContent = name;
+              list.appendChild(item);
+            });
+            roster.appendChild(list);
+          } else {
+            var emptyMessage = document.createElement("p");
+            emptyMessage.className = "roster-empty";
+            emptyMessage.textContent = "La lista de egresados está pendiente de agregar.";
+            roster.appendChild(emptyMessage);
           }
-        });
-      }
 
-      function appendGeneralPhotoSections() {
-        document.querySelectorAll(".career-slide").forEach(function (slide) {
-          if (slide.dataset.parallelPicker === "true") return;
+          var photoPanel = document.createElement("section");
+          photoPanel.className = "career-photo-panel";
+          photoPanel.setAttribute("aria-label", "Foto general de " + career);
 
-          var grid = slide.querySelector(".student-grid");
-          var career = grid && grid.dataset.career;
-          if (!career) throw new Error("No se encontró la lista de estudiantes para una carrera.");
-
-          var section = document.createElement("section");
-          section.className = "career-group-section";
-
-          var kicker = document.createElement("p");
-          kicker.className = "section-kicker";
-          kicker.textContent = "Promoción completa";
-
-          var heading = document.createElement("h3");
-          heading.className = "career-group-title";
-          heading.textContent = "Foto general";
+          var photoTitle = document.createElement("h3");
+          photoTitle.className = "career-photo-title";
+          photoTitle.textContent = "Foto general";
 
           var photo = document.createElement("div");
           photo.className = "group-photo career-group-photo";
           photo.setAttribute("role", "img");
-          photo.setAttribute("aria-label", "Foto general de todos los graduandos");
-
+          photo.setAttribute("aria-label", "Foto general de egresados de " + career);
           photo.appendChild(createPhotoPlaceholder("Foto general pendiente de agregar"));
 
-          section.append(kicker, heading, photo);
-          slide.appendChild(section);
+          photoPanel.append(photoTitle, photo);
+          layout.append(roster, photoPanel);
+          placeholder.replaceWith(layout);
         });
       }
 
@@ -805,11 +710,7 @@
         instruction.hidden = activeSlide === careerIndex;
 
         var instructionText = "Toca o haz clic en cualquier parte para continuar";
-        if (activeSlide.classList.contains("parallel-student-slide")) {
-          instructionText = "Pulsa Atrás para volver a paralelos";
-        } else if (activeSlide.dataset.parallelPicker === "true") {
-          instructionText = "Selecciona un paralelo para ver sus egresados";
-        } else if (activeSlide.classList.contains("career-slide")) {
+        if (activeSlide.classList.contains("career-slide")) {
           instructionText = "Pulsa Atrás para volver a carreras";
         } else if (current === slides.length - 1) {
           instructionText = "Toca o haz clic para volver al inicio";
@@ -896,27 +797,7 @@
         });
       });
 
-      prepareParallelGroups();
-      slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
-      closingIndex = slides.indexOf(closingSlide);
-      if (closingIndex < 0) throw new Error("No se encontró la pantalla final.");
-
-      document.querySelectorAll(".parallel-button").forEach(function (button) {
-        button.addEventListener("click", function (event) {
-          event.stopPropagation();
-          startBackgroundMusic(true);
-          var targetSlide = document.getElementById(button.dataset.slideTarget);
-          var targetIndex = slides.indexOf(targetSlide);
-          if (!targetSlide || targetIndex < 0) {
-            throw new Error("No se encontró la lista de estudiantes del paralelo seleccionado.");
-          }
-          goToSlide(targetIndex);
-          targetSlide.focus();
-        });
-      });
-
-      populateStudentCards();
-      appendGeneralPhotoSections();
+      prepareCareerLayouts();
       showSlide(0);
       startBackgroundMusic();
     }());

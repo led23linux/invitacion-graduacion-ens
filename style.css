@@ -619,38 +619,64 @@ h2 {
   overscroll-behavior: contain;
 }
 
-.career-slide .section-kicker { margin-bottom: 10px; }
-
-.student-grid {
+.career-layout {
   display: grid;
-  width: min(100%, 1000px);
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-  margin: 22px auto 0;
-}
-
-.parallel-list {
-  margin: 22px auto 16px;
-}
-
-.student-card {
-  overflow: hidden;
-  border: 4px solid transparent;
-  border-radius: 9px;
-  background: linear-gradient(140deg, var(--paper) 0%, var(--paper) 64%, rgba(240,216,149,.2) 100%) padding-box, var(--gold-metal) border-box;
-  box-shadow: inset 0 1px 0 rgba(247,251,252,.72), inset 0 -1px 0 rgba(143,108,50,.7), inset 0 0 0 1px var(--gold-light), 0 8px 18px rgba(31,31,22,.24);
+  width: min(100%, 1100px);
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: clamp(14px, 2.5vw, 28px);
+  margin: 18px auto 0;
   text-align: left;
 }
 
-.student-photo {
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: linear-gradient(140deg, var(--paper), rgba(240,216,149,.24));
+.career-roster-panel,
+.career-photo-panel {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 24px);
+  border: 4px solid transparent;
+  border-radius: 12px;
+  color: var(--card-ink);
+  background: linear-gradient(140deg, var(--paper) 0%, var(--paper) 64%, rgba(240,216,149,.2) 100%) padding-box, var(--gold-metal) border-box;
+  box-shadow: inset 0 1px 0 rgba(247,251,252,.72), inset 0 -1px 0 rgba(143,108,50,.7), inset 0 0 0 1px var(--gold-light), 0 8px 18px rgba(31,31,22,.24);
 }
 
-.student-photo img { width: 100%; height: 100%; object-fit: cover; }
+.career-roster-title,
+.career-photo-title {
+  margin: 0 0 14px;
+  color: var(--gold-vivid);
+  font-family: var(--font-roman);
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.graduate-list {
+  max-height: min(65svh, 650px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 8px 0 34px;
+  color: var(--card-ink);
+  font-family: var(--font-reading);
+  font-size: clamp(.72rem, 1.2vw, .9rem);
+  line-height: 1.55;
+}
+
+.graduate-list li {
+  padding: 5px 0 5px 4px;
+  border-bottom: 1px solid rgba(216,175,86,.42);
+  overflow-wrap: anywhere;
+}
+
+.graduate-list li:last-child { border-bottom: 0; }
+
+.roster-empty {
+  margin: 20px 0;
+  color: var(--card-ink);
+  font-size: .9rem;
+  line-height: 1.5;
+  text-align: center;
+}
 
 .photo-placeholder {
   display: grid;
@@ -663,58 +689,14 @@ h2 {
 
 .photo-placeholder svg { width: 34px; height: 34px; color: var(--accent-dark); }
 .photo-placeholder span { font-size: .72rem; line-height: 1.45; }
-.student-photo .photo-placeholder { gap: 5px; padding: 9px; }
-.student-photo .photo-placeholder svg { width: 27px; height: 27px; }
-.student-photo .photo-placeholder span { font-size: .62rem; }
-
-.student-caption {
-  display: grid;
-  min-width: 0;
-  gap: 4px;
-  padding: 10px;
-}
-
-.student-caption span {
-  color: var(--card-ink);
-  font-family: var(--font-reading);
-  font-size: .6rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.student-caption strong {
-  min-width: 0;
-  color: var(--card-ink);
-  font-family: var(--font-reading);
-  font-size: .8rem;
-  font-weight: 700;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-  white-space: normal;
-}
-
-.career-group-section {
-  margin-top: 30px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-}
-
-.career-group-title {
-  margin: 0;
-  color: var(--gold-vivid);
-  font-family: var(--font-roman);
-  font-size: clamp(1.4rem, 3.5vw, 2rem);
-  font-weight: 700;
-}
-
 h1,
 .section-kicker,
 h2,
 .countdown-value,
 .countdown-complete,
 .detail-label,
-.career-group-title,
+.career-roster-title,
+.career-photo-title,
 .program-time {
   background-image: var(--gold-text-metal);
   background-clip: text;
@@ -745,7 +727,11 @@ h2,
 .group-photo .photo-placeholder { gap: 12px; }
 .group-photo .photo-placeholder svg { width: 48px; height: 48px; }
 .group-photo .photo-placeholder span { max-width: 360px; }
-.career-group-photo { margin-top: 16px; }
+.career-group-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-top: 0;
+}
 
 .closing {
   width: 100%;
@@ -791,7 +777,7 @@ h2,
 
 @media (max-width: 850px) {
   .career-list,
-  .student-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .career-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
@@ -802,8 +788,15 @@ h2,
   .career-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .career-button { padding: 8px; }
   .career-button > span { font-size: .85rem; }
-  .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-  .student-caption { padding: 8px 9px; }
+  .career-layout { gap: 9px; }
+  .career-roster-panel,
+  .career-photo-panel { padding: 10px; border-width: 2px; }
+  .career-roster-title,
+  .career-photo-title { margin-bottom: 9px; font-size: .78rem; }
+  .graduate-list { max-height: 65svh; padding-left: 24px; font-size: .64rem; line-height: 1.4; }
+  .graduate-list li { padding: 4px 0 4px 2px; }
+  .roster-empty { font-size: .7rem; }
+  .career-group-photo { aspect-ratio: 3 / 4; }
   .details { padding: 76px 18px 72px; }
   .event-details { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; }
   .countdown { grid-template-columns: repeat(4, minmax(0, 1fr)); }
